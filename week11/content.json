@@ -1,0 +1,1382 @@
+{
+ "id": "sql-extraction",
+ "title": "SQL Data Extraction",
+ "modules": [
+  {
+   "id": "m1",
+   "title": "Databases and the Relational Model",
+   "blurb": "Why managers query data themselves, the DVD Rental database, and how tables, keys and relationships fit together.",
+   "slides": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+   ],
+   "concepts": [
+    [
+     "Why SQL, for a manager",
+     "Most decisions wait on a report someone else writes, and the report rarely answers the exact question. SQL lets you go to the organization's source of truth and ask it directly, so the answer and the follow-up question both come back in minutes."
+    ],
+    [
+     "Store, organize, retrieve",
+     "A database is a computer system that stores data safely, gives every piece a defined place, and lets you retrieve exactly what you need. A spreadsheet is a small database; a relational database splits data into many linked tables, enforces rules, and scales to many users."
+    ],
+    [
+     "Tables, rows, columns, keys",
+     "A table holds one kind of thing (film, customer). Each row is one record; each column is one attribute. A primary key identifies each row and never repeats or goes empty. A foreign key is a column holding another table's primary key, which is how tables link."
+    ],
+    [
+     "Relationships and the dvdrental map",
+     "One-to-one (store and manager), one-to-many (customer and rentals) and many-to-many (actors and films, through the film_actor junction table). The 15 tables fall into films, stock (inventory), transactions (rental, payment) and people and places. Following keys, rental → inventory → film, is how multi-table questions get answered."
+    ]
+   ],
+   "cards": [
+    [
+     "Database",
+     "A computer system used to store, organize and retrieve data."
+    ],
+    [
+     "Primary key",
+     "A column that uniquely identifies each row. It never repeats and is never NULL, e.g. customer_id."
+    ],
+    [
+     "Foreign key",
+     "A column holding another table's primary key, e.g. rental.customer_id points to customer.customer_id."
+    ],
+    [
+     "Referential integrity",
+     "The database refuses a row whose foreign key points to nothing, e.g. a rental for a customer who doesn't exist."
+    ],
+    [
+     "Junction table",
+     "A table that turns a many-to-many relationship into two one-to-many links, e.g. film_actor."
+    ],
+    [
+     "Film vs inventory",
+     "A film is a title (1,000 of them). An inventory row is one physical copy in one store (4,581 of them)."
+    ]
+   ],
+   "kc": [
+    {
+     "id": "m1k1",
+     "stem": "In the rental table, customer_id is:",
+     "opts": [
+      "The rental table's primary key",
+      "A foreign key pointing to the customer table",
+      "A junction table",
+      "A candidate key for film"
+     ],
+     "ans": 1,
+     "why": "It holds another table's primary key, which makes it a foreign key."
+    },
+    {
+     "id": "m1k2",
+     "stem": "An actor appears in many films and a film has many actors. How does the database store this?",
+     "opts": [
+      "A foreign key in actor",
+      "A foreign key in film",
+      "A junction table, film_actor",
+      "One big table of actors and films"
+     ],
+     "ans": 2,
+     "why": "Many-to-many needs a junction table; each film_actor row pairs one actor with one film."
+    }
+   ],
+   "checkpoint": {
+    "slide": 10,
+    "stem": "Why does dvdrental give each customer a customer_id instead of using their name as the key?",
+    "opts": [
+     "Names are too long to store",
+     "Two customers can share a name, but an ID never repeats",
+     "SQL can't search text",
+     "IDs are required by Excel"
+    ],
+    "ans": 1,
+    "why": "A primary key must be unique; names can collide, IDs can't."
+   },
+   "quiz": [
+    {
+     "id": "m1q1",
+     "stem": "Which of the following is NOT one of a database's three core jobs?",
+     "opts": [
+      "Store data",
+      "Organize data",
+      "Retrieve data",
+      "Design the slides that present it"
+     ],
+     "ans": 3,
+     "why": "A database stores, organizes and retrieves data; presenting it is a separate step."
+    },
+    {
+     "id": "m1q2",
+     "stem": "A customer's address is typed on every one of their rental rows in a spreadsheet. They move. What's the risk?",
+     "opts": [
+      "Nothing; spreadsheets update automatically",
+      "Some rows get the new address and some keep the old one, so the data contradicts itself",
+      "The spreadsheet deletes the customer",
+      "The rental dates change"
+     ],
+     "ans": 1,
+     "why": "Storing a fact many times means every copy must be fixed; a database stores it once and links to it."
+    },
+    {
+     "id": "m1q3",
+     "stem": "What are the two rules every primary key must follow?",
+     "opts": [
+      "It is text and it is short",
+      "It never repeats and is never NULL",
+      "It is the first column and it is sorted",
+      "It is a number and it is positive"
+     ],
+     "ans": 1,
+     "why": "Unique and never empty: that's what lets a key identify exactly one row."
+    },
+    {
+     "id": "m1q4",
+     "stem": "What happens if you try to record a rental for customer 9999, who doesn't exist?",
+     "opts": [
+      "The database creates customer 9999",
+      "The rental is saved with a blank name",
+      "The database refuses it (referential integrity)",
+      "The rental is moved to store 2"
+     ],
+     "ans": 2,
+     "why": "A foreign key must point to an existing row; the database enforces it."
+    },
+    {
+     "id": "m1q5",
+     "stem": "Each store has exactly one manager, and each manager runs one store. This relationship is:",
+     "opts": [
+      "One-to-one",
+      "One-to-many",
+      "Many-to-many",
+      "Not a relationship"
+     ],
+     "ans": 0,
+     "why": "One row on each side links to exactly one row on the other."
+    },
+    {
+     "id": "m1q6",
+     "stem": "Which path of keys answers \"which film titles rent the most?\"",
+     "opts": [
+      "rental → payment → staff",
+      "rental → inventory → film",
+      "customer → address → city",
+      "film → language → category"
+     ],
+     "ans": 1,
+     "why": "A rental points to an inventory copy, and the copy points to its film."
+    }
+   ]
+  },
+  {
+   "id": "m2",
+   "title": "Retrieving Data: SELECT and DISTINCT",
+   "blurb": "The SQL command families, how a query is built, and choosing columns and unique values.",
+   "slides": [
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "concepts": [
+    [
+     "Three command families",
+     "SELECT reads data and never changes it. INSERT INTO, UPDATE and DELETE change rows. CREATE, ALTER and DROP TABLE change the structure. Analysts work almost entirely in the first family, so experimenting is safe."
+    ],
+    [
+     "Clause order",
+     "SELECT, FROM, WHERE, GROUP BY, ORDER BY, LIMIT, always in that order. Only SELECT and FROM are required. Memory aid: Some Friendly Wolves Go Out Late. End each query with a semicolon."
+    ],
+    [
+     "SELECT * and choosing columns",
+     "SELECT * returns every column and is the quickest way to explore a table; add LIMIT on large tables. Listing columns (SELECT title, rating FROM film) returns just those, in that order. AS renames a column in the output only."
+    ],
+    [
+     "DISTINCT",
+     "DISTINCT returns each different value once, showing what kinds of values exist. The film table has 1,000 rows but only three different rental rates: 0.99, 2.99 and 4.99. COUNT(DISTINCT column) counts the different values: 128 different first names among 200 actors."
+    ]
+   ],
+   "cards": [
+    [
+     "SELECT",
+     "Chooses which columns come back. Reads data; never changes it."
+    ],
+    [
+     "FROM",
+     "Names the table the columns come from."
+    ],
+    [
+     "SELECT *",
+     "Every column of the table. Add LIMIT when exploring a big table."
+    ],
+    [
+     "AS",
+     "Renames a column in the result only: length AS minutes."
+    ],
+    [
+     "DISTINCT",
+     "Each different value once: SELECT DISTINCT rental_rate FROM film gives 3 rows."
+    ],
+    [
+     "Clause order",
+     "SELECT · FROM · WHERE · GROUP BY · ORDER BY · LIMIT"
+    ]
+   ],
+   "kc": [
+    {
+     "id": "m2k1",
+     "stem": "Which query lists only each customer's first name and email?",
+     "opts": [
+      "SELECT * FROM customer;",
+      "SELECT first_name, email FROM customer;",
+      "SELECT customer FROM first_name, email;",
+      "FROM customer SELECT first_name, email;"
+     ],
+     "ans": 1,
+     "why": "Columns after SELECT, table after FROM, in that order."
+    },
+    {
+     "id": "m2k2",
+     "stem": "SELECT DISTINCT rental_rate FROM film; returns how many rows?",
+     "opts": [
+      "1,000",
+      "3",
+      "1",
+      "16,044"
+     ],
+     "ans": 1,
+     "why": "Only three different rates exist: 0.99, 2.99 and 4.99."
+    }
+   ],
+   "checkpoint": {
+    "slide": 17,
+    "stem": "Which two clauses must every SELECT query have?",
+    "opts": [
+     "SELECT and WHERE",
+     "SELECT and FROM",
+     "FROM and ORDER BY",
+     "SELECT and LIMIT"
+    ],
+    "ans": 1,
+    "why": "The other clauses are optional; SELECT and FROM are required."
+   },
+   "quiz": [
+    {
+     "id": "m2q1",
+     "stem": "Which command can change data inside a table?",
+     "opts": [
+      "SELECT",
+      "UPDATE",
+      "DISTINCT",
+      "ORDER BY"
+     ],
+     "ans": 1,
+     "why": "UPDATE edits rows; SELECT only reads."
+    },
+    {
+     "id": "m2q2",
+     "stem": "Which clause order is correct?",
+     "opts": [
+      "SELECT, WHERE, FROM, LIMIT",
+      "FROM, SELECT, ORDER BY, WHERE",
+      "SELECT, FROM, WHERE, ORDER BY, LIMIT",
+      "SELECT, FROM, LIMIT, WHERE"
+     ],
+     "ans": 2,
+     "why": "Some Friendly Wolves Go Out Late: SELECT, FROM, WHERE, GROUP BY, ORDER BY, LIMIT."
+    },
+    {
+     "id": "m2q3",
+     "stem": "Why add LIMIT 5 when exploring the rental table with SELECT *?",
+     "opts": [
+      "LIMIT is required with *",
+      "To see the table's shape without pulling all 16,044 rows",
+      "To sort the rows",
+      "To remove duplicates"
+     ],
+     "ans": 1,
+     "why": "LIMIT keeps only the first few rows, so you see the columns quickly."
+    },
+    {
+     "id": "m2q4",
+     "stem": "What does SELECT length AS minutes FROM film; change?",
+     "opts": [
+      "The column's name in the table, permanently",
+      "Only the column heading in the result",
+      "The length values, converted to minutes",
+      "Nothing; AS is ignored"
+     ],
+     "ans": 1,
+     "why": "AS renames the output column; the table itself is untouched."
+    },
+    {
+     "id": "m2q5",
+     "stem": "The actor table has 200 rows. SELECT COUNT(DISTINCT first_name) FROM actor; returns 128. What does that tell you?",
+     "opts": [
+      "72 actors have no first name",
+      "There are 128 different first names; some are shared",
+      "128 actors are active",
+      "The query failed"
+     ],
+     "ans": 1,
+     "why": "COUNT(DISTINCT …) counts different values, not rows."
+    },
+    {
+     "id": "m2q6",
+     "stem": "A manager asks, \"Which ratings do we carry?\" The best query is:",
+     "opts": [
+      "SELECT rating FROM film;",
+      "SELECT DISTINCT rating FROM film;",
+      "SELECT * FROM film;",
+      "SELECT COUNT(*) FROM film;"
+     ],
+     "ans": 1,
+     "why": "DISTINCT lists each rating once, which is the menu of values."
+    }
+   ]
+  },
+  {
+   "id": "m3",
+   "title": "Filtering with WHERE",
+   "blurb": "Comparisons, AND/OR with parentheses, IN, BETWEEN, LIKE, NULL and safe date ranges.",
+   "slides": [
+    21,
+    22,
+    23,
+    24,
+    25,
+    26
+   ],
+   "concepts": [
+    [
+     "WHERE tests every row",
+     "WHERE keeps only the rows where its test is true. Comparisons: =, <> (not equal), <, >, <=, >=. Text and dates go in single quotes ('PG', '2007-04-01'); numbers don't. WHERE length > 180 keeps 39 of 1,000 films."
+    ],
+    [
+     "AND, OR and parentheses",
+     "AND needs both conditions (fewer rows); OR needs either (more rows). SQL evaluates AND before OR, so mixing them without parentheses can silently change the answer: PG-13 films that are cheap or short is 81 films with parentheses and 156 without."
+    ],
+    [
+     "IN, BETWEEN, LIKE",
+     "IN ('G','PG') matches any value in a list. BETWEEN 90 AND 120 includes both ends. LIKE 'S%' matches a pattern, where % means any characters; in PostgreSQL LIKE is case-sensitive and ILIKE ignores case."
+    ],
+    [
+     "NULL and dates",
+     "NULL means no value recorded. = NULL never matches; use IS NULL or IS NOT NULL. 183 rentals have a NULL return_date (discs still out). For a whole month use >= the first day AND < the first day of the next month, so late times on the last day aren't lost."
+    ]
+   ],
+   "cards": [
+    [
+     "WHERE",
+     "Keeps only the rows where the test is true."
+    ],
+    [
+     "<>",
+     "Not equal: WHERE rating <> 'R'"
+    ],
+    [
+     "AND vs OR",
+     "AND: both true (fewer rows). OR: either true (more rows)."
+    ],
+    [
+     "IN / BETWEEN",
+     "IN ('G','PG') a list · BETWEEN 90 AND 120 a range, ends included."
+    ],
+    [
+     "LIKE / ILIKE",
+     "Patterns with %. LIKE is case-sensitive in PostgreSQL; ILIKE isn't."
+    ],
+    [
+     "IS NULL",
+     "The only way to find missing values. = NULL never matches."
+    ]
+   ],
+   "kc": [
+    {
+     "id": "m3k1",
+     "stem": "Which filter finds films rated G that are under 60 minutes?",
+     "opts": [
+      "WHERE rating = 'G' OR length < 60",
+      "WHERE rating = G AND length < 60",
+      "WHERE rating = 'G' AND length < 60",
+      "WHERE rating IN 'G' AND length 60"
+     ],
+     "ans": 2,
+     "why": "Both conditions, so AND, and the text value G in single quotes."
+    },
+    {
+     "id": "m3k2",
+     "stem": "Which finds rentals that have not been returned?",
+     "opts": [
+      "WHERE return_date = NULL",
+      "WHERE return_date IS NULL",
+      "WHERE return_date = 0",
+      "WHERE return_date = ''"
+     ],
+     "ans": 1,
+     "why": "Missing values are found only with IS NULL."
+    }
+   ],
+   "checkpoint": {
+    "slide": 23,
+    "stem": "WHERE rating = 'G' AND length < 60 returns 21 films. If you change AND to OR, the result will be:",
+    "opts": [
+     "Smaller",
+     "The same",
+     "Larger",
+     "An error"
+    ],
+    "ans": 2,
+    "why": "OR needs only one condition, so more rows pass (253)."
+   },
+   "quiz": [
+    {
+     "id": "m3q1",
+     "stem": "Which value needs single quotes in a WHERE clause?",
+     "opts": [
+      "0.99",
+      "180",
+      "'PG'",
+      "1"
+     ],
+     "ans": 2,
+     "why": "Text and dates are quoted; numbers are not."
+    },
+    {
+     "id": "m3q2",
+     "stem": "WHERE rating = 'PG-13' AND rental_rate = 0.99 OR length < 60 returns rows that aren't PG-13. Why?",
+     "opts": [
+      "LIKE is needed for text",
+      "AND is evaluated before OR, so any short film passes",
+      "rental_rate needs quotes",
+      "PG-13 is not a valid rating"
+     ],
+     "ans": 1,
+     "why": "Without parentheses it reads (PG-13 AND cheap) OR short."
+    },
+    {
+     "id": "m3q3",
+     "stem": "WHERE length BETWEEN 90 AND 120 includes a 120-minute film?",
+     "opts": [
+      "Yes, BETWEEN includes both ends",
+      "No, it stops at 119",
+      "Only if you add ILIKE",
+      "Only for G films"
+     ],
+     "ans": 0,
+     "why": "BETWEEN is inclusive at both ends."
+    },
+    {
+     "id": "m3q4",
+     "stem": "Which pattern finds last names starting with S?",
+     "opts": [
+      "LIKE '%S'",
+      "LIKE 'S%'",
+      "LIKE 'S'",
+      "= 'S%'"
+     ],
+     "ans": 1,
+     "why": "S first, then % for any characters after it."
+    },
+    {
+     "id": "m3q5",
+     "stem": "Why does WHERE return_date = NULL return zero rows?",
+     "opts": [
+      "There are no missing return dates",
+      "NULL is unknown, so it is never equal to anything; IS NULL is required",
+      "return_date is a number",
+      "NULL must be in quotes"
+     ],
+     "ans": 1,
+     "why": "Comparisons with NULL are never true; 183 rows match IS NULL."
+    },
+    {
+     "id": "m3q6",
+     "stem": "Which filter safely captures every payment in April 2007?",
+     "opts": [
+      "payment_date <= '2007-04-30'",
+      "payment_date >= '2007-04-01' AND payment_date < '2007-05-01'",
+      "payment_date = 'April 2007'",
+      "payment_date LIKE '2007-04'"
+     ],
+     "ans": 1,
+     "why": "Start of the month up to, but not including, the start of the next month keeps all of April 30."
+    }
+   ]
+  },
+  {
+   "id": "m4",
+   "title": "Summarizing: COUNT, GROUP BY, ORDER BY",
+   "blurb": "Counting, totals and averages, top-N lists and ties, grouping, HAVING, and how SQL runs a query.",
+   "slides": [
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34
+   ],
+   "concepts": [
+    [
+     "COUNT and the aggregates",
+     "COUNT(*) counts rows; COUNT(column) skips NULLs. SUM, AVG, MIN and MAX summarize a column: all 14,596 payments total $61,312.04, averaging $4.20, from $0.00 to $11.99. ROUND(x, 2) tidies decimals."
+    ],
+    [
+     "Top-N and ties",
+     "ORDER BY sorts (ASC default, DESC largest first); LIMIT keeps the first n after sorting. Check for ties: 53 films share the top replacement cost of $29.99, so a second sort column decides who makes a top-five list."
+    ],
+    [
+     "GROUP BY and its rule",
+     "GROUP BY collects rows sharing a value into groups, and aggregates run once per group: store 1 has 326 customers, store 2 has 273. Every SELECT column must be in GROUP BY or inside an aggregate, or PostgreSQL raises an error."
+    ],
+    [
+     "HAVING and running order",
+     "WHERE filters rows before grouping; HAVING filters groups after. SQL runs FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY → LIMIT, which is why WHERE can't use COUNT but HAVING can."
+    ]
+   ],
+   "cards": [
+    [
+     "COUNT(*) vs COUNT(col)",
+     "All rows vs rows where col is not NULL."
+    ],
+    [
+     "SUM / AVG / MIN / MAX",
+     "Total, mean, smallest, largest of a column."
+    ],
+    [
+     "ORDER BY … DESC",
+     "Largest first. ASC (smallest first) is the default."
+    ],
+    [
+     "LIMIT",
+     "Keep the first n rows after sorting: the top-N pattern."
+    ],
+    [
+     "GROUP BY",
+     "One output row per group; aggregates run once per group."
+    ],
+    [
+     "HAVING",
+     "Filters groups after grouping: HAVING COUNT(*) > 200."
+    ]
+   ],
+   "kc": [
+    {
+     "id": "m4k1",
+     "stem": "SELECT COUNT(*), COUNT(return_date) FROM rental; returns 16,044 and 15,861. The difference means:",
+     "opts": [
+      "183 rentals were deleted",
+      "183 rentals have no return date yet",
+      "The query is wrong",
+      "183 customers are inactive"
+     ],
+     "ans": 1,
+     "why": "COUNT(column) skips NULLs; 183 discs are still out."
+    },
+    {
+     "id": "m4k2",
+     "stem": "You need groups with more than 200 films. Which clause holds that condition?",
+     "opts": [
+      "WHERE",
+      "HAVING",
+      "ORDER BY",
+      "LIMIT"
+     ],
+     "ans": 1,
+     "why": "Conditions on group totals go in HAVING."
+    }
+   ],
+   "checkpoint": {
+    "slide": 30,
+    "stem": "53 films share the highest replacement cost. A query uses ORDER BY replacement_cost DESC LIMIT 5 with no second sort column. Which five come back?",
+    "opts": [
+     "The five oldest films",
+     "Any five of the 53, chosen by the database",
+     "None; ties cause an error",
+     "The five shortest films"
+    ],
+    "ans": 1,
+    "why": "Without a tie-breaker the choice among tied rows is arbitrary."
+   },
+   "quiz": [
+    {
+     "id": "m4q1",
+     "stem": "Which query returns total revenue from the payment table?",
+     "opts": [
+      "SELECT COUNT(amount) FROM payment;",
+      "SELECT SUM(amount) FROM payment;",
+      "SELECT MAX(amount) FROM payment;",
+      "SELECT amount FROM payment;"
+     ],
+     "ans": 1,
+     "why": "SUM adds up the column: $61,312.04."
+    },
+    {
+     "id": "m4q2",
+     "stem": "What does LIMIT do in a top-five query?",
+     "opts": [
+      "Sorts the rows",
+      "Keeps only the first five rows after sorting",
+      "Removes duplicates",
+      "Filters groups"
+     ],
+     "ans": 1,
+     "why": "ORDER BY sorts; LIMIT then cuts."
+    },
+    {
+     "id": "m4q3",
+     "stem": "SELECT store_id, first_name, COUNT(*) FROM customer GROUP BY store_id; fails. Why?",
+     "opts": [
+      "COUNT needs a column name",
+      "first_name is neither grouped nor aggregated",
+      "store_id must be quoted",
+      "GROUP BY must come before FROM"
+     ],
+     "ans": 1,
+     "why": "Each output row is a whole store; the database won't pick one of 326 first names."
+    },
+    {
+     "id": "m4q4",
+     "stem": "Why can't WHERE COUNT(*) > 200 be used to keep large groups?",
+     "opts": [
+      "WHERE runs before groups exist",
+      "COUNT can't compare numbers",
+      "WHERE only works on text",
+      "It can; it's the same as HAVING"
+     ],
+     "ans": 0,
+     "why": "WHERE filters individual rows before grouping; HAVING filters the groups."
+    },
+    {
+     "id": "m4q5",
+     "stem": "In what order does SQL actually run these clauses?",
+     "opts": [
+      "SELECT, FROM, WHERE, GROUP BY",
+      "FROM, WHERE, GROUP BY, HAVING, SELECT, ORDER BY, LIMIT",
+      "WHERE, SELECT, FROM, LIMIT",
+      "GROUP BY, FROM, SELECT, WHERE"
+     ],
+     "ans": 1,
+     "why": "SELECT is written first but runs almost last."
+    },
+    {
+     "id": "m4q6",
+     "stem": "A query groups customers by store_id and returns 2 rows. Why only 2?",
+     "opts": [
+      "LIMIT 2 is implied",
+      "There are two stores, so two groups",
+      "Only two customers exist",
+      "GROUP BY drops NULLs"
+     ],
+     "ans": 1,
+     "why": "GROUP BY returns one row per group."
+    }
+   ]
+  },
+  {
+   "id": "m5",
+   "title": "Combining Tables with JOIN",
+   "blurb": "INNER JOIN step by step, chaining joins, LEFT JOIN for zeros and missing rows, and common mistakes.",
+   "slides": [
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41
+   ],
+   "concepts": [
+    [
+     "Why JOIN",
+     "Good design stores each fact once, so a rental row holds only IDs. JOIN … ON matches a foreign key to a primary key to bring names, cities and titles back together: rental 1 is customer 130, Charlotte Hunter, and inventory 367, the film Blanket Beverly."
+    ],
+    [
+     "INNER JOIN and chaining",
+     "FROM customer c JOIN address a ON a.address_id = c.address_id. Short aliases save typing and prefix shared column names. Each extra JOIN adds one table and one ON condition: customer → address → city → country shows India 60, China 53 and the United States 36 customers."
+    ],
+    [
+     "LEFT JOIN keeps the zeros",
+     "INNER JOIN drops rows with no match. LEFT JOIN keeps every row from the left table and fills missing matches with NULL. Counting films per language with LEFT JOIN shows English 1,000 and five languages with 0; INNER JOIN shows only English."
+    ],
+    [
+     "Finding what's missing, and two mistakes",
+     "LEFT JOIN, then WHERE the right side IS NULL, finds rows with no match: 42 film titles have no inventory copies. RIGHT JOIN is a LEFT JOIN written backwards. Mistakes: an unprefixed shared column is \"ambiguous\"; a join with no ON pairs every row with every row (599 × 603 = 361,197)."
+    ]
+   ],
+   "cards": [
+    [
+     "JOIN … ON",
+     "Matches rows where a foreign key equals a primary key."
+    ],
+    [
+     "Alias",
+     "A short table name: FROM customer c, then c.first_name."
+    ],
+    [
+     "INNER JOIN",
+     "Keeps only rows with a match on both sides."
+    ],
+    [
+     "LEFT JOIN",
+     "Keeps every left-table row; missing matches become NULL."
+    ],
+    [
+     "LEFT JOIN + IS NULL",
+     "Finds left rows with no match at all, e.g. films never stocked."
+    ],
+    [
+     "Missing ON",
+     "Every row paired with every row: results explode in size."
+    ]
+   ],
+   "kc": [
+    {
+     "id": "m5k1",
+     "stem": "To show each customer's city, which table do you join after address?",
+     "opts": [
+      "country",
+      "city",
+      "store",
+      "rental"
+     ],
+     "ans": 1,
+     "why": "address holds city_id, which points to the city table."
+    },
+    {
+     "id": "m5k2",
+     "stem": "You want every language listed, including those with no films. Which join?",
+     "opts": [
+      "INNER JOIN film",
+      "LEFT JOIN film, starting from language",
+      "RIGHT JOIN language, starting from language",
+      "No join is needed"
+     ],
+     "ans": 1,
+     "why": "LEFT JOIN keeps every row of the left table, language."
+    }
+   ],
+   "checkpoint": {
+    "slide": 39,
+    "stem": "Counting films per language with an INNER JOIN returns one row (English). Why are the other five languages missing?",
+    "opts": [
+     "They were deleted",
+     "INNER JOIN drops rows that have no matching film",
+     "The ON clause is wrong",
+     "Languages can't be counted"
+    ],
+    "ans": 1,
+    "why": "No film matches them, so INNER JOIN drops them; LEFT JOIN keeps them with 0."
+   },
+   "quiz": [
+    {
+     "id": "m5q1",
+     "stem": "What does the ON clause in a JOIN specify?",
+     "opts": [
+      "Which columns to show",
+      "Which rows match: usually foreign key = primary key",
+      "How to sort the result",
+      "Which rows to delete"
+     ],
+     "ans": 1,
+     "why": "ON defines the matching condition between the two tables."
+    },
+    {
+     "id": "m5q2",
+     "stem": "Both customer and address have address_id. SELECT address_id … returns \"ambiguous\". The fix:",
+     "opts": [
+      "Rename the table",
+      "Prefix it with an alias, e.g. c.address_id",
+      "Use DISTINCT",
+      "Remove the JOIN"
+     ],
+     "ans": 1,
+     "why": "The prefix tells SQL which table's column you mean."
+    },
+    {
+     "id": "m5q3",
+     "stem": "To count customers by country, how many JOINs are needed starting from customer?",
+     "opts": [
+      "One",
+      "Two",
+      "Three",
+      "None"
+     ],
+     "ans": 2,
+     "why": "customer → address → city → country: three joins."
+    },
+    {
+     "id": "m5q4",
+     "stem": "Which query pattern finds film titles that have no copies in inventory?",
+     "opts": [
+      "INNER JOIN inventory, WHERE inventory_id IS NULL",
+      "LEFT JOIN inventory, WHERE inventory_id IS NULL",
+      "JOIN inventory ON film_id > 0",
+      "SELECT DISTINCT film_id FROM inventory"
+     ],
+     "ans": 1,
+     "why": "LEFT JOIN keeps unmatched films; IS NULL keeps only those."
+    },
+    {
+     "id": "m5q5",
+     "stem": "A join returns 361,197 rows from tables of 599 and 603 rows. The most likely cause:",
+     "opts": [
+      "Duplicate customers",
+      "A missing ON condition, pairing every row with every row",
+      "Too many NULLs",
+      "A LEFT JOIN was used"
+     ],
+     "ans": 1,
+     "why": "599 × 603 = 361,197: the signature of a join without ON."
+    },
+    {
+     "id": "m5q6",
+     "stem": "FROM film f RIGHT JOIN language l … returns the same rows as:",
+     "opts": [
+      "FROM language l LEFT JOIN film f …",
+      "FROM film f INNER JOIN language l …",
+      "FROM film f LEFT JOIN language l …",
+      "FROM language l INNER JOIN film f …"
+     ],
+     "ans": 0,
+     "why": "A RIGHT JOIN is a LEFT JOIN with the tables swapped."
+    }
+   ]
+  },
+  {
+   "id": "m6",
+   "title": "From Query to Decision",
+   "blurb": "Extracting data, SQL across industries and in Python, the SQL workspace, the assignments, and writing the so-what.",
+   "slides": [
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49
+   ],
+   "concepts": [
+    [
+     "Three ways to extract data",
+     "A query pulls exactly the rows and columns needed. Exporting a result saves the grid as CSV for Excel or Power BI (pgAdmin: save results to file; Workbench: export resultset; the lab: Copy results). A database dump copies whole tables or databases, mostly for IT backups and migrations."
+    ],
+    [
+     "The same moves everywhere",
+     "Sales group by region; marketing joins customers to transactions; operations compares stock with reorder points; public agencies join records to check eligibility; healthcare revenue teams group denied claims by insurer and reason. All of it is SELECT, WHERE, GROUP BY and JOIN."
+    ],
+    [
+     "SQL in Python",
+     "pandas.read_sql runs a SQL query against the same database and returns a DataFrame. Let SQL filter and group the large data; let Python chart and model the small result."
+    ],
+    [
+     "Finding, meaning, action",
+     "Every reflection: the finding in plain words (42 titles have no copies), what it means for the business (customers leave empty-handed), and what you'd do or ask next (stock the most-searched, delist the rest). A number without a decision attached is trivia."
+    ]
+   ],
+   "cards": [
+    [
+     "Export a result",
+     "Save the query's result grid as CSV for Excel or Power BI."
+    ],
+    [
+     "Database dump",
+     "A file copy of whole tables or a database, for backups and moves."
+    ],
+    [
+     "pd.read_sql",
+     "Runs SQL from Python and returns a DataFrame."
+    ],
+    [
+     "Finding",
+     "What the number is, in plain words."
+    ],
+    [
+     "Meaning",
+     "Why it matters to the business."
+    ],
+    [
+     "Action",
+     "What to do, or what to ask next."
+    ]
+   ],
+   "kc": [
+    {
+     "id": "m6k1",
+     "stem": "You need the active customers' emails in Excel for a campaign. The most direct route:",
+     "opts": [
+      "Ask IT for a database dump",
+      "Run a SELECT with WHERE active = 1, then export or copy the result",
+      "Retype them from the screen",
+      "Use DROP TABLE"
+     ],
+     "ans": 1,
+     "why": "Query exactly what you need, then export the result grid."
+    },
+    {
+     "id": "m6k2",
+     "stem": "\"42 titles have no copies on any shelf.\" In finding–meaning–action, this sentence is the:",
+     "opts": [
+      "Finding",
+      "Meaning",
+      "Action",
+      "Limitation"
+     ],
+     "ans": 0,
+     "why": "It states what the data show, in plain words."
+    }
+   ],
+   "checkpoint": {
+    "slide": 47,
+    "stem": "An assignment prompt says \"How many movies are in the database?\" Which SQL tool does it call for first?",
+    "opts": [
+     "JOIN",
+     "COUNT",
+     "DISTINCT",
+     "HAVING"
+    ],
+    "ans": 1,
+    "why": "\"How many\" questions start with COUNT."
+   },
+   "quiz": [
+    {
+     "id": "m6q1",
+     "stem": "Which extraction method is mainly an IT task for backups and migrations?",
+     "opts": [
+      "A SELECT query",
+      "Exporting a result to CSV",
+      "A database dump",
+      "Copying results to Excel"
+     ],
+     "ans": 2,
+     "why": "A dump copies whole tables or databases."
+    },
+    {
+     "id": "m6q2",
+     "stem": "A prompt asks for \"the top 10 …\". Which clauses does it need?",
+     "opts": [
+      "GROUP BY and HAVING",
+      "ORDER BY and LIMIT",
+      "DISTINCT and WHERE",
+      "JOIN and ON"
+     ],
+     "ans": 1,
+     "why": "Sort, then keep the first ten."
+    },
+    {
+     "id": "m6q3",
+     "stem": "A prompt asks for \"the number of films in each category\". Which pattern fits?",
+     "opts": [
+      "COUNT with GROUP BY, after joining film_category to category",
+      "SELECT * FROM category",
+      "DISTINCT film_id",
+      "ORDER BY title LIMIT 10"
+     ],
+     "ans": 0,
+     "why": "Category names live in a separate table, so join, then count per group."
+    },
+    {
+     "id": "m6q4",
+     "stem": "In a Jupyter notebook, which call runs a SQL query and returns a DataFrame?",
+     "opts": [
+      "pd.read_csv",
+      "pd.read_sql",
+      "df.plot",
+      "print(sql)"
+     ],
+     "ans": 1,
+     "why": "read_sql sends the query to the database and returns the result."
+    },
+    {
+     "id": "m6q5",
+     "stem": "Which reflection best follows finding → meaning → action?",
+     "opts": [
+      "\"I ran a LEFT JOIN with IS NULL.\"",
+      "\"42 titles have no copies, so customers who want them leave empty-handed; stock the most-searched and delist the rest.\"",
+      "\"The query returned 42 rows.\"",
+      "\"SQL is useful.\""
+     ],
+     "ans": 1,
+     "why": "It states the number, what it means for the business, and an action."
+    },
+    {
+     "id": "m6q6",
+     "stem": "Why let SQL do the filtering and grouping before Python charts the data?",
+     "opts": [
+      "Python can't read numbers",
+      "The database handles large data efficiently; Python gets a small result to chart",
+      "Charts require SQL",
+      "It avoids using pandas"
+     ],
+     "ans": 1,
+     "why": "Push heavy work to the database; analyze the small result."
+    }
+   ]
+  }
+ ],
+ "segments": {
+  "1": [
+   "Welcome to Week 11 of Data Analysis for Managerial Decisions: SQL Data Extraction. This week you stop waiting for someone else to pull the numbers, and learn to ask the database yourself. We'll work the whole way through with one business: a DVD rental store with two locations, a thousand films, about six hundred customers, and sixteen thousand rentals. The week has six parts, shown at the bottom of the screen. Let's begin."
+  ],
+  "2": [
+   "Let's start with a problem every manager knows.",
+   "You have a question about the business. How many customers did we lose last quarter? Which product line is slipping? So you send a request to the data team, and you wait in their queue.",
+   "When the report arrives, it's close, but it doesn't quite answer what you asked, and now you have a follow-up question. Back into the queue. That's the data bottleneck.",
+   "SQL changes the path. The same manager, with the same question, goes straight to the database, the organization's source of truth, and asks it directly.",
+   "The answer comes back in minutes, and so does the answer to your next question. That's the shift this week is about: from waiting for data to investigating it yourself.",
+   "And this applies whatever your program. MBA students slice sales by region. MPA students link service records to census data. Healthcare students query patient-safety and staffing numbers without waiting for a monthly report."
+  ],
+  "3": [
+   "Every example this week uses one business, so you can focus on the SQL, not on a new dataset each time.",
+   "It's a DVD rental company with two stores, each run by one staff member, and five hundred ninety-nine customers.",
+   "It carries one thousand film titles. But a title isn't a disc: there are four thousand five hundred eighty-one physical copies on the shelves. Keep that difference in mind; it matters later.",
+   "And it has a history: sixteen thousand rentals and fourteen and a half thousand payments. That's enough data that you can't eyeball it. You need queries.",
+   "All of it lives in fifteen related tables. This is the dvdrental sample database, the same one you'll use in Assignments 1B and 2A."
+  ],
+  "4": [
+   "Before we write anything, where will you actually type your SQL?",
+   "Your assignments name pgAdmin. It's the desktop tool for PostgreSQL, the database our dvdrental data comes from.",
+   "If you can't install software, for example on a university computer, use the DVD Rental SQL Lab. It's a web page that runs real PostgreSQL inside your browser, with all fifteen tables already loaded. Nothing to install, no login.",
+   "You may also hear about MySQL Workbench. MySQL is a different database product, but the SELECT, WHERE, GROUP BY, and JOIN you learn this week are the same there.",
+   "The point is this: the SQL you write is the same. A query that works in the Lab works in pgAdmin, and you screenshot the result the same way."
+  ],
+  "5": [
+   "Here's the map for the week.",
+   "Part 11.1 is about understanding the data: what a relational database is, and how tables connect through keys.",
+   "Parts 11.2 and 11.3 teach you to pull exactly the slice you need: SELECT chooses the columns, and WHERE chooses the rows.",
+   "Part 11.4 is summarizing: counting, totaling, grouping, and ranking. This is where raw rows turn into management information.",
+   "Part 11.5 connects tables with JOIN, because real questions almost always span more than one table.",
+   "And part 11.6 brings it back to the reason we're here: extracting the data and turning the result into a decision."
+  ],
+  "6": [
+   "Part 11.1: Databases and the Relational Model. Before we can ask a database a question, we need a clear picture of how it holds data. We'll define a database, see how tables, rows, and columns work, meet primary and foreign keys, and map the fifteen tables of our DVD rental business."
+  ],
+  "7": [
+   "Let's build a definition of a database, one job at a time.",
+   "The first job is to store data, safely and permanently. But a shoebox full of receipts also stores data. Storage alone isn't enough.",
+   "The second job is to organize it. Every piece of data has a defined place, like receipts sorted into labeled folders. A spreadsheet does this too: rows and columns are organization.",
+   "The third job is the one that matters most to a manager: retrieval. Getting back exactly what you need, say every receipt over five hundred dollars in March, in seconds.",
+   "So our working definition: a database is a computer system used to store, organize, and retrieve data. And SQL is the language we use for that third job."
+  ],
+  "8": [
+   "Is a spreadsheet a database? The short answer is yes, a small one.",
+   "Both store data in rows and columns, so a spreadsheet is a kind of database.",
+   "The difference is structure. A spreadsheet is usually one big grid. A relational database is many separate tables, linked together.",
+   "A database also enforces rules. A date column only accepts dates. A spreadsheet cell accepts anything you type, including mistakes.",
+   "And it scales. Excel stops at about a million rows, and one person edits at a time. A database handles billions of rows and many users at once.",
+   "Now try this. The store keeps one sheet, a row per rental, with the customer's address typed on every row. A customer moves. What goes wrong? Pause and think.",
+   "You'd have to fix the address on every one of their rentals, and if you miss one, the data contradicts itself. A database stores the address once, in its own table, and links to it. Change it in one place, and it's right everywhere."
+  ],
+  "9": [
+   "Here's what a table actually looks like inside the database.",
+   "This is the film table. A table, also called a relation, holds one kind of thing. This one holds films; another holds customers; another holds payments.",
+   "Each row is one record. Row two is the film Ace Goldfinger: rated G, rents for four ninety-nine.",
+   "Each column is one attribute that every film has: an ID, a title, a rating, a rental rate. The real film table has thirteen columns; we're showing four.",
+   "And notice the naming: lower case and singular. It's film, not Films. That small detail causes many beginner errors."
+  ],
+  "10": [
+   "Now the most important idea in a relational database: keys.",
+   "Look at the customer table. The column customer ID gives every customer a number of their own. That's the primary key.",
+   "A primary key has two rules. It's never empty, and it never repeats. Customer one is Mary Smith, and no one else will ever be customer one.",
+   "Why not use the name? Because two customers can both be named Mary Smith, and two films could share a title. An ID never collides.",
+   "Sometimes several columns could work as a key. Those are candidate keys, and the designer picks one to be the primary key.",
+   "And sometimes it takes two columns together. In film actor, one actor and one film together identify a row. That's a composite key."
+  ],
+  "11": [
+   "If every table has its own key, how do tables connect? With foreign keys.",
+   "Here's the rental table. Rental number one has a customer ID of one hundred thirty. That column doesn't hold a name. It holds a number.",
+   "That number is another table's primary key. Look up customer one hundred thirty in the customer table, and you find Charlotte Hunter. A column that points to another table's key is a foreign key.",
+   "Why store a number instead of the name? Because Charlotte's details live in one place. Every rental just points to her.",
+   "And the database enforces the link. Try to record a rental for customer nine thousand nine hundred ninety-nine, who doesn't exist, and the database refuses. That's called referential integrity."
+  ],
+  "12": [
+   "Tables connect in three patterns. Let's see each one in our store.",
+   "One to one: each row links to exactly one row on the other side. Each store has exactly one manager, and each manager runs one store.",
+   "One to many, the most common pattern: one customer has many rentals, but each rental belongs to one customer. The foreign key sits on the many side, in rental.",
+   "Many to many: an actor appears in many films, and a film has many actors. You can't put a single foreign key on either side to capture that.",
+   "So the database adds a junction table in the middle: film actor. Each row pairs one actor with one film. That turns one many-to-many link into two one-to-many links."
+  ],
+  "13": [
+   "Now let's put the fifteen tables of our business on one map.",
+   "The film neighborhood describes the catalog: films, actors, categories, languages, and the two junction tables that link films to actors and to categories.",
+   "Inventory is the stock: the physical copies. A film is a title. An inventory row is one disc on one shelf in one store.",
+   "Transactions are what happens: rentals, and the payments for them. A rental points to the inventory copy that went out the door.",
+   "And people and places: customers, staff, stores, and the address, city, and country tables they point to.",
+   "Here's the key skill: following the keys. A rental points to an inventory copy, which points to a film. That path is how you'd answer a question like which titles rent the most. We'll walk it in part 11.5."
+  ],
+  "14": [
+   "Why does this structure matter to a manager, and not just to IT?",
+   "First, integrity. Because each fact is stored once and protected by keys, the numbers you pull are consistent.",
+   "Second, flexibility. You're not limited to a report someone designed last year. Any question the data can answer, SQL can ask.",
+   "Third, scale and security. Millions of rows, many users at once, and control over who can see what, which matters a great deal with patient or financial data.",
+   "Fourth, integration. Excel, Power BI, Tableau, Python, and R can all connect to a relational database and speak SQL.",
+   "Put together, a well-structured database turns everyday transactions into evidence you can base decisions on."
+  ],
+  "15": [
+   "Part 11.2: Retrieving Data with SELECT and DISTINCT. Every query you write this week starts with the same two words: SELECT and FROM. We'll see what SQL commands exist, how a query is put together, and how to choose columns and remove duplicates."
+  ],
+  "16": [
+   "SQL has about a dozen core commands. They fall into three families.",
+   "The first family reads data. SELECT, with its partners FROM, WHERE, GROUP BY, ORDER BY, and JOIN. This is where an analyst spends nearly all their time.",
+   "The second family changes the data inside tables. INSERT INTO adds a row, UPDATE edits rows, and DELETE removes them.",
+   "The third family changes the structure itself: creating, altering, or dropping a table. DROP TABLE deletes the table and all its data, permanently. Handle it with care.",
+   "This week we stay in the first family. And here's the good news: SELECT only reads. It never changes the data, so you can experiment freely without breaking anything."
+  ],
+  "17": [
+   "Every SELECT query is built from the same clauses, always in the same order.",
+   "SELECT says which columns you want. FROM says which table they come from. These two are required in every query.",
+   "WHERE filters the rows. Here: only films longer than two hours.",
+   "GROUP BY collects rows into groups so you can count or total them. We'll meet it in part 11.4.",
+   "ORDER BY sorts the result, and LIMIT keeps only the first few rows.",
+   "If you put them in the wrong order, the query fails. A memory aid: Some Friendly Wolves Go Out Late. SELECT, FROM, WHERE, GROUP BY, ORDER BY, LIMIT. And end with a semicolon."
+  ],
+  "18": [
+   "The simplest query of all asks for everything.",
+   "SELECT star FROM store. The star means every column. Read it as: show me everything in the store table.",
+   "Back come both stores, with every column: the store ID, the staff member who manages it, and its address ID. Those last two are foreign keys.",
+   "SELECT star is the fastest way to see what's inside a table you've never looked at. But on a big table like rental, it pulls all sixteen thousand rows.",
+   "So when exploring, add LIMIT five. You see the shape of the table without the wait.",
+   "This is exactly Question 5 of Assignment 1B: run SELECT star on the table you chose, and screenshot the output."
+  ],
+  "19": [
+   "Most of the time you don't want every column. You want a few.",
+   "List the columns after SELECT, separated by commas. Here: title, rating, and length from the film table. They come back in exactly that order.",
+   "You can rename a column in the output with AS. Length becomes minutes. The table doesn't change; only the heading in your result does.",
+   "Your turn. Write a query that shows each customer's first name, last name, and email. Pause the video and try it.",
+   "SELECT first name, last name, email, FROM customer. Five hundred ninety-nine rows, three columns. This is the kind of query behind Question 6 of Assignment 1B."
+  ],
+  "20": [
+   "Sometimes the question isn't what's in every row, but what different values exist.",
+   "Select the rental rate from film, and you get a thousand rows, one per film, with the same few prices repeated over and over.",
+   "Add the word DISTINCT, and each different value comes back only once. Just three: ninety-nine cents, two ninety-nine, and four ninety-nine. That's our whole price list.",
+   "Put DISTINCT inside COUNT, and you get how many different values there are. Two hundred actors, but only one hundred twenty-eight different first names.",
+   "So DISTINCT answers what kinds exist, not how many rows there are. That's Question 7 of Assignment 1B."
+  ],
+  "21": [
+   "Part 11.3: Filtering with WHERE. SELECT chose the columns. WHERE chooses the rows. Almost every management question has a filter in it: this region, this quarter, this kind of customer. Let's learn to write those filters precisely."
+  ],
+  "22": [
+   "WHERE is a test that the database applies to every single row.",
+   "Here, the test is: is the length greater than one hundred eighty minutes? The database checks all one thousand films, one at a time.",
+   "Only the rows that pass come back: thirty-nine films over three hours.",
+   "The comparison operators are the ones from math: equals, less than, greater than, and so on. Not-equal is written as less-than greater-than.",
+   "One rule trips up everyone at first. Text and dates go in single quotes. Rating equals quote G quote. Numbers don't get quotes.",
+   "Now a real scenario. A parent asks for something short for the kids: rated G, under an hour. That's two conditions at once. Let's see how to combine them."
+  ],
+  "23": [
+   "Real questions have more than one condition. AND and OR combine them.",
+   "Our parent's request: rated G AND under an hour. AND means both must be true, so the list gets smaller. Twenty-one films.",
+   "Change AND to OR, and a film only needs to pass one test. Every G film, plus every short film of any rating. Two hundred fifty-three. OR makes results bigger.",
+   "Now the trap. Suppose you want PG-13 films that are either cheap or short. With parentheses, you get eighty-one films, which is what you meant.",
+   "Remove the parentheses, and SQL does the AND first. It reads: PG-13 and cheap, OR any short film at all. One hundred fifty-six rows, and many of them are the wrong rating.",
+   "Same words, different brackets, a very different answer, and no error message to warn you. Rule of thumb: whenever you mix AND and OR, add parentheses."
+  ],
+  "24": [
+   "Three shortcuts make common filters much easier to write.",
+   "IN matches any value in a list. Rating in G, PG, finds all three hundred seventy-two family-friendly films. It's shorter than writing rating equals G OR rating equals PG.",
+   "BETWEEN gives a range, and it includes both ends. Length between ninety and one hundred twenty minutes: two hundred twenty-three feature-length films.",
+   "LIKE matches a text pattern. The percent sign means any characters at all. Last name like S percent: everyone whose last name starts with S. Fifty-four customers.",
+   "One PostgreSQL detail: LIKE is case-sensitive. Percent Love percent finds nine titles. ILIKE ignores case and finds ten. When searching text, ILIKE is usually safer."
+  ],
+  "25": [
+   "Some values are simply missing. SQL calls that NULL, and it needs special handling.",
+   "NULL means no value was recorded. It isn't zero, and it isn't blank text. It's unknown.",
+   "Here's the surprise. Return date equals NULL returns nothing, ever, because SQL won't say that an unknown equals anything.",
+   "Instead you write IS NULL. Rentals where the return date is null: one hundred eighty-three discs that are still out. That's a real operational list.",
+   "Compare that with a payment amount of zero. Zero is a known value: twenty-four payments were free. NULL is not knowing at all.",
+   "The same idea shows up everywhere. In a hospital database, a null discharge date means the patient is still in a bed. That's exactly the list a bed manager needs."
+  ],
+  "26": [
+   "Business questions are full of time periods: this month, last quarter, year to date.",
+   "Here's a question to try first. How would you find every payment made in April two thousand seven? Pause and think about it.",
+   "Dates compare like numbers, earlier is smaller. So we keep payments on or after April first, and before May first. Six thousand seven hundred fifty-four payments.",
+   "Why before May first, and not on or before April thirtieth? Because payment date is a timestamp, with a time of day.",
+   "April thirtieth on its own means midnight at the start of that day. Every payment later on April thirtieth would be silently dropped.",
+   "So the safe pattern for any period is: greater than or equal to the start, and less than the start of the next period."
+  ],
+  "27": [
+   "Part 11.4: Summarizing with COUNT, GROUP BY, ORDER BY, and LIMIT. Managers rarely want sixteen thousand rows. They want one number, or one number per store, or the top five. This part is where raw data becomes management information."
+  ],
+  "28": [
+   "The single most common business question is: how many?",
+   "COUNT star counts rows. How many customers do we have? Five hundred ninety-nine.",
+   "Add a WHERE clause to count only what matters. How many are active? Five hundred eighty-four. WHERE filters first, then COUNT counts what's left.",
+   "There's a subtle second form. COUNT of a column counts only the rows where that column isn't null.",
+   "So on the rental table, COUNT star gives sixteen thousand forty-four, but COUNT of return date gives fifteen thousand eight hundred sixty-one.",
+   "The difference, one hundred eighty-three, is the number of discs not yet returned. The same number we found with IS NULL. The gap between two counts is information in itself."
+  ],
+  "29": [
+   "Counting is one summary. SQL has four more built in.",
+   "SUM adds a column up. The sum of every payment amount is our total revenue: sixty-one thousand, three hundred twelve dollars.",
+   "AVG gives the mean. Wrapped in ROUND to two decimals, the average payment is four dollars and twenty cents.",
+   "MIN and MAX give the range: from zero, a free rental, to eleven ninety-nine, probably a late fee.",
+   "And COUNT tells us that's across fourteen thousand five hundred ninety-six payments. One query, one row, five numbers: a complete revenue snapshot."
+  ],
+  "30": [
+   "Managers love a top-five list. ORDER BY and LIMIT build one.",
+   "ORDER BY sorts the result. Ascending, smallest first, is the default. Add DESC for largest first. Here, the most expensive films to replace come first.",
+   "LIMIT five keeps only the first five rows after sorting. Sort, then cut. That's the top-N pattern.",
+   "Here's the result. Five films at twenty-nine ninety-nine. But look closer.",
+   "Fifty-three films are tied at that price. So who makes a top-five list is decided entirely by the tie-breaker, here the title, alphabetically.",
+   "Without a second sort column, the database picks any five, and it might pick different ones tomorrow. When you rank, always ask: are there ties, and how should they break?"
+  ],
+  "31": [
+   "COUNT gave us one number for the whole table. GROUP BY gives us one number per category.",
+   "Start with five hundred ninety-nine customer rows. Each one carries a store ID, one or two.",
+   "GROUP BY store ID sorts them into piles: every row with store one goes in one pile, every row with store two in another.",
+   "Then COUNT runs once per pile. Store one has three hundred twenty-six customers. Store two has two hundred seventy-three.",
+   "So the result has one row per group: two rows, not five hundred ninety-nine.",
+   "And that's a real management answer. Store one serves fifty-three more customers. Does it have more staff, or more stock? One query opens the conversation."
+  ],
+  "32": [
+   "GROUP BY produces the most common SQL error of all. Let's understand it so it never confuses you.",
+   "Here we ask for store ID, first name, and a count, grouped by store.",
+   "And PostgreSQL refuses: column first name must appear in the GROUP BY clause.",
+   "Here's why. Store one's row stands for three hundred twenty-six customers, with three hundred twenty-six different first names. Which one should go in the single row? The database won't guess.",
+   "So the rule is: every column in SELECT must either be in GROUP BY, or be summarized by COUNT, SUM, AVG, MIN, or MAX.",
+   "Wrap first name in MIN, for example, and it works: one first name per store, the alphabetically first. The error message always names the column that broke the rule."
+  ],
+  "33": [
+   "What if you want to filter on a total, not on individual rows?",
+   "Films can be rented for three to seven days. Group by rental duration, and count the films in each group.",
+   "Now keep only the groups with more than two hundred films. You can't use WHERE for that, because WHERE runs before the groups exist.",
+   "HAVING runs after grouping, on the totals. HAVING count greater than two hundred.",
+   "Three groups survive: six days, three days, and four days. The five- and seven-day groups, with one hundred ninety-one films each, are dropped.",
+   "Rule of thumb: if the condition mentions COUNT, SUM, or AVG, it belongs in HAVING. In a hospital, units HAVING an average wait over thirty minutes are the ones to fix first."
+  ],
+  "34": [
+   "One last idea that makes every rule in this part make sense.",
+   "You write a query starting with SELECT. But the database doesn't run it in that order.",
+   "It starts with FROM: which table. Then WHERE throws away rows that don't match.",
+   "Then GROUP BY makes the piles, and HAVING throws away piles that don't match. That's why WHERE can't see group totals, but HAVING can.",
+   "Only now does SELECT pick and compute the columns.",
+   "And last of all, ORDER BY sorts, and LIMIT cuts. When a query confuses you, read it in this running order."
+  ],
+  "35": [
+   "Part 11.5: Combining Tables with JOIN. Real questions span tables. Which city are our customers in? Which films have never been stocked? To answer them, we follow foreign keys from one table to the next. We'll cover INNER JOIN, LEFT JOIN, and RIGHT JOIN, and the mistakes to avoid."
+  ],
+  "36": [
+   "Let's look at one rental row and ask a simple question about it.",
+   "Rental number one. It tells us customer one thirty rented inventory copy three sixty-seven. That's all numbers.",
+   "So the rental table alone can't answer: who rented it, and what film was it? That's on purpose. Good design stores each fact once.",
+   "To get the name, we go to the customer table and find customer one thirty: Charlotte Hunter.",
+   "To get the film, we go to inventory, find copy three sixty-seven, which points to film eighty, and then to the film table: Blanket Beverly.",
+   "JOIN does those lookups for every row at once, by matching foreign keys to primary keys. The keys we met in part 11.1 are the roads JOIN travels on."
+  ],
+  "37": [
+   "Let's write our first join: customers and their addresses.",
+   "Start FROM customer, and give it a short alias, c. Then JOIN address, alias a.",
+   "The ON clause is the heart of it. Match rows where the address ID in address equals the address ID in customer. Foreign key equals primary key.",
+   "Because both tables have a column called address ID, we prefix columns with the alias: c dot first name, a dot address.",
+   "Now try this. The address table has a city ID, not a city name. Which table would you join next to get each customer's city? Pause and think.",
+   "The city table. Address points to city through city ID, so we add one more JOIN, and one more ON. Joins chain, one key at a time."
+  ],
+  "38": [
+   "Now let's chain several joins and summarize across them.",
+   "We start from customer, and join address, just as before.",
+   "Then city, through city ID.",
+   "Then country, through country ID. Four tables, three ON conditions, following the path on our map.",
+   "Now GROUP BY country, count, sort descending, and keep the top three. Everything from part 11.4 works on a joined result.",
+   "India sixty, China fifty-three, and the United States thirty-six. Where our customers live: a question no single table could answer."
+  ],
+  "39": [
+   "Here's the question that separates the join types: what happens to a row with no match?",
+   "Our database lists six languages. Let's count films per language, starting from the language table.",
+   "With an INNER JOIN, a language only appears if at least one film matches it. Result: English, one thousand. One row.",
+   "With a LEFT JOIN, every row from the left table, language, is kept. Where no film matches, the film columns are null, and the count is zero.",
+   "So now we see all six languages: English with a thousand films, and five with none at all.",
+   "The INNER result looked complete, and it silently hid five languages. When zeros matter, and in management they often do, use LEFT JOIN."
+  ],
+  "40": [
+   "LEFT JOIN has a famous second use: finding things that are missing.",
+   "Start from every film, and LEFT JOIN its inventory copies. Films with copies get matched. Films with no copies are kept, with nulls on the inventory side.",
+   "Now keep only the rows where the inventory ID is null. That's every film with no match at all.",
+   "The catalog has one thousand titles. Only nine hundred fifty-eight have copies on a shelf.",
+   "So forty-two titles are listed, but never stocked.",
+   "And that's a decision: stock them, or stop advertising them. The same pattern finds customers with no orders, or products never sold."
+  ],
+  "41": [
+   "To finish joins: the third type, and the two mistakes everyone makes.",
+   "RIGHT JOIN keeps every row from the right-hand table. It's just a LEFT JOIN written backwards. Film RIGHT JOIN language gives the same rows as language LEFT JOIN film.",
+   "Most analysts simply swap the table order and always use LEFT JOIN. It's easier to read.",
+   "Mistake one: both customer and address have an address ID column. Select it without a prefix, and PostgreSQL asks: which one? The fix is the alias, c dot address ID.",
+   "Mistake two: forget the ON condition, and every customer is paired with every address. Five hundred ninety-nine times six hundred three: three hundred sixty-one thousand rows of nonsense.",
+   "So if a join returns far more rows than either table has, check your ON clause first."
+  ],
+  "42": [
+   "Part 11.6: From Query to Decision. A query result is not the end. We need to get the data out to where people use it, and we need to say what it means. We'll cover the three ways to extract data, where SQL shows up across industries, how to use the SQL Lab for your assignments, and how to write the so-what."
+  ],
+  "43": [
+   "Once you've found the right data, how do you get it out?",
+   "The first and most common way is the query itself: SQL that pulls exactly the rows and columns you need, like the email list of active customers for a marketing campaign.",
+   "Second, export the result. In pgAdmin, save the results to a CSV file. In MySQL Workbench, right-click the result grid and export. In the SQL Lab, click Copy results and paste straight into Excel.",
+   "Third, a database dump copies whole tables, or the whole database, into a file. That's used for backups and moving to a new server. In fact, the dvdrental file you were given is a dump.",
+   "As an analyst, you'll live in the first two. The dump is usually IT's job."
+  ],
+  "44": [
+   "Where does this show up outside a DVD store? Everywhere.",
+   "In sales, you filter and group by product, region, or month to see what's growing and what's slipping.",
+   "In marketing, you join customers to their transactions to find segments: big spenders, lapsed buyers, first-timers.",
+   "In operations and finance, you track stock against reorder points, and total revenue and expenses for dashboards.",
+   "In the public sector, an agency can join income records with past program participation to find households eligible for heating assistance.",
+   "And in healthcare revenue management, grouping denied claims by insurer and reason shows where money is being lost.",
+   "Look at the tools in every box: SELECT, WHERE, GROUP BY, JOIN. Exactly what you learned this week."
+  ],
+  "45": [
+   "Your labs this week also use Jupyter Notebook. Here's how SQL fits in.",
+   "Python can connect to the same PostgreSQL database. Here, SQLAlchemy creates the connection.",
+   "Then pandas read SQL runs a query and hands the result back as a DataFrame, a table in Python.",
+   "Look at the SQL inside the quotes. It's our customers-per-store query from part 11.4, word for word.",
+   "Then Python takes over: one line makes a bar chart. A good division of labor: let SQL filter and group the big data, and let Python chart and model the small result."
+  ],
+  "46": [
+   "Here's how to use the SQL Lab for your assignments.",
+   "Open the Lab link from Blackboard in Chrome, Edge, or Firefox. The first time, it downloads about twenty megabytes, the database engine and the data. After that, it's quick.",
+   "Wait for the green badge that says Ready, dvdrental. That means all fifteen tables are loaded.",
+   "On the left is every table. Click one to see its columns, with primary and foreign keys marked, or click Preview ten rows.",
+   "Type your query and press Run, or Control Enter. If you have several queries in the box, select one with the mouse, and only that one runs.",
+   "Then screenshot the query and the result together, and paste it into your assignment.",
+   "And don't worry about breaking anything. Refresh the page, or press Reset database, and the original data is back."
+  ],
+  "47": [
+   "Assignment 2A gives you ten business prompts. The skill is reading each one and spotting which clause it needs.",
+   "Any prompt that asks how many, like prompt one, starts with COUNT.",
+   "Any prompt that says first five, or top ten, like prompt two, is ORDER BY, then LIMIT. Watch for ties.",
+   "Any prompt that says per rating, or in each category, is GROUP BY. Prompt three is one.",
+   "Prompts five and six need data from more than one table. Movies per category needs film category and category. Top rented needs rental, inventory, and film, the path we traced on the map.",
+   "And prompt eight groups rentals by month. Remember, rental date is a timestamp, so you'll need to pull the month out of it.",
+   "Before you type, sketch the key path on the map. Prompts six, seven, and nine all need joins."
+  ],
+  "48": [
+   "Every prompt in your assignments ends with REFLECT. Here's a simple structure for it.",
+   "Start with the finding, in plain words, not SQL. Forty-two of our thousand titles have no copies on any shelf.",
+   "Then the meaning: why should a manager care? Customers who look for those titles leave empty-handed. That's lost rentals and lost goodwill.",
+   "Then the action: what would you do, or what would you ask next? Stock the ten most searched-for, and delist the rest. Notice the next question: we'd need search data for that.",
+   "Finding, meaning, action. A number without a decision attached is trivia. A number with one is analysis."
+  ],
+  "49": [
+   "Let's pull the week together.",
+   "You can now explain how a relational database is built: tables, primary keys, foreign keys, and the relationships between them.",
+   "You can choose columns with SELECT and DISTINCT, and rows with WHERE.",
+   "You can summarize with COUNT, SUM, and AVG, group with GROUP BY and HAVING, and rank with ORDER BY and LIMIT.",
+   "And you can combine tables with joins. In fact, this one query uses every clause from this week: active customers by country, for countries with more than twenty.",
+   "Next step: complete Assignments 1B and 2A, in pgAdmin or the SQL Lab. The reading is chapter four of Albright and Winston. See you in the lab."
+  ]
+ }
+}
